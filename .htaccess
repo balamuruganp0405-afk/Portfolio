@@ -1,0 +1,28 @@
+DirectoryIndex index.html
+Options -Indexes
+
+# Redirect legacy job-portfolio.html path to standalone index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^job-portfolio\.html$ index.html [R=301,L]
+</IfModule>
+
+# Enable GZIP Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser Caching: Keep HTML, CSS & JS Fresh; Long-Cache Media Assets
+<FilesMatch "\.(html|css|js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(png|jpg|jpeg|webp|svg|pdf|woff2)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=2592000"
+  </IfModule>
+</FilesMatch>
