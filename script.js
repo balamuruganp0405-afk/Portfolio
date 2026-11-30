@@ -456,12 +456,11 @@
       expItems.forEach((item) => item.classList.toggle('is-active', item.id === activeId));
     }
 
-    /* --- Ambient Full-Page Background Photo Overlay (Sequential + Scroll Sync) --- */
+    /* --- Ambient Full-Page Background Photo Overlay (Continuous 4s Cycle + Scroll Parallax) --- */
     const bgSlides = Array.from(document.querySelectorAll('#bg-photo-overlay .bg-photo-slide'));
     const prefersReducedMotionBg =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let currentBgIdx = 0;
-    let lastUserScrollTs = 0;
 
     function setBgSlide(idx) {
       if (!bgSlides.length) return;
@@ -473,30 +472,22 @@
       bgSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === currentBgIdx));
     }
 
-    function updateBgOverlay(pct, isScrollEvent) {
-      if (!bgSlides.length) return;
-      if (isScrollEvent) {
-        lastUserScrollTs = Date.now();
-        const zoneIdx = Math.min(bgSlides.length - 1, Math.floor((pct / 100) * bgSlides.length));
-        setBgSlide(zoneIdx);
-      }
-      if (!prefersReducedMotionBg) {
-        const shiftPx = -(pct * 0.22).toFixed(1);
-        bgSlides.forEach((slide) => slide.style.setProperty('--bg-shift', `${shiftPx}px`));
-      }
+    function updateBgOverlay(pct) {
+      if (!bgSlides.length || prefersReducedMotionBg) return;
+      const shiftPx = -(pct * 0.22).toFixed(1);
+      bgSlides.forEach((slide) => slide.style.setProperty('--bg-shift', `${shiftPx}px`));
     }
 
     if (bgSlides.length > 1 && !prefersReducedMotionBg) {
       setInterval(() => {
         if (document.hidden) return;
-        if (Date.now() - lastUserScrollTs < 2400) return;
         setBgSlide(currentBgIdx + 1);
-      }, 4200);
+      }, 4000);
     }
 
     /* --- Unified Scroll Handler (sweep runs synchronously, visuals update in rAF) --- */
     let visualRafPending = false;
-    function updateVisualChrome(isScrollEvent) {
+    function updateVisualChrome() {
       const scrollY = window.scrollY || window.pageYOffset;
       const docHeight = Math.max(
         document.documentElement.scrollHeight - window.innerHeight,
@@ -521,7 +512,7 @@
         backToTopRing.style.strokeDashoffset = `${dashOffset.toFixed(2)}`;
       }
 
-      updateBgOverlay(pct, isScrollEvent || pct > 1);
+      updateBgOverlay(pct);
       updateStoryProgress();
       updateExpProgress();
       updateScrollSpy();
@@ -532,7 +523,7 @@
       sweepViewport();
       if (!visualRafPending) {
         visualRafPending = true;
-        requestAnimationFrame(() => updateVisualChrome(true));
+        requestAnimationFrame(updateVisualChrome);
       }
     }
 
@@ -540,7 +531,7 @@
     window.addEventListener('hashchange', () => {
       setTimeout(() => {
         sweepViewport();
-        updateVisualChrome(true);
+        updateVisualChrome();
       }, 60);
     });
     window.addEventListener('resize', () => {
