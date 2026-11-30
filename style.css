@@ -3618,12 +3618,12 @@ section[id] {
    CONTACT SECTION & FOOTER
    ========================================== */
 .contact-wrapper {
-  max-width: 820px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
 .contact-card {
-  padding: 2.5rem;
+  padding: 2.35rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -3701,11 +3701,12 @@ section[id] {
 }
 
 .contact-value {
-  font-size: 0.98rem;
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
   font-weight: 700;
   color: #ffffff;
   display: block;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .contact-value:hover {
@@ -4057,8 +4058,16 @@ section[id] {
     display: flex;
   }
   .hero-portfolio-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 2rem;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.75rem;
+  }
+  .hero-btns {
+    gap: 0.65rem;
+  }
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    padding: 0.75rem 1.15rem;
+    font-size: 0.88rem;
   }
   .hero-stats-ribbon {
     grid-template-columns: repeat(3, 1fr);
@@ -4303,6 +4312,14 @@ section[id] {
   .why-hire-grid {
     grid-template-columns: 1fr;
   }
+  .hero-portfolio-section {
+    padding-top: 1.35rem;
+    padding-bottom: 2.25rem;
+  }
+  .portrait-card-job {
+    width: 252px;
+    height: 315px;
+  }
   .hero-btns {
     flex-direction: column;
   }
@@ -4372,8 +4389,39 @@ section[id] {
     padding: 0.45rem 0.65rem !important;
   }
   .hero-availability-badge {
-    font-size: 0.7rem;
-    padding: 0.4rem 0.7rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.72rem;
+    gap: 6px;
+    text-align: center;
+  }
+  .hero-availability-badge .pulse-dot {
+    flex-shrink: 0;
+  }
+  .contact-item {
+    position: relative;
+    align-items: flex-start;
+    padding: 0.95rem;
+  }
+  .contact-item-left {
+    gap: 0.75rem;
+  }
+  .contact-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+  .contact-label {
+    padding-right: 3.6rem;
+  }
+  .contact-value {
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+  .contact-copy-btn {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.3rem 0.58rem;
   }
   .hero-stat-card {
     padding: 0.9rem 0.5rem;
@@ -4446,18 +4494,25 @@ section[id] {
     height: 390px;
   }
   .back-to-top {
-    bottom: 1rem;
-    right: 1rem;
-    width: 44px;
-    height: 44px;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
   }
   .back-to-top-ring {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
 }
 
 @media (max-width: 360px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .hero-availability-badge {
+    font-size: 0.6rem;
+    padding: 0.38rem 0.58rem;
+  }
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -4472,8 +4527,19 @@ section[id] {
     font-size: 1.04rem;
   }
   .portrait-card-job {
-    width: 245px;
-    height: 310px;
+    width: 215px;
+    height: 265px;
+  }
+  .contact-item-left {
+    gap: 0.55rem;
+  }
+  .contact-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .contact-value {
+    font-size: 0.7rem;
   }
   .achieve-m-box {
     padding: 0.65rem 0.35rem;
