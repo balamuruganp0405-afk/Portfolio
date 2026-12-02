@@ -84,13 +84,31 @@
       });
     }
 
-    /* --- Subtle 3D Tilt on Portrait Card (Desktop Pointer Only) --- */
+    /* --- Hero Specialization Rotator (HR Attractiveness) --- */
+    const heroRotator = document.getElementById('hero-role-rotator');
+    const heroFocusRoles = [
+      'Technical SEO & AI Search (GEO/AEO)',
+      'High-ROAS Meta Ads & Performance Funnels',
+      'Google Search Ads & Lead Generation',
+      'B2B, D2C & Enterprise Organic Scaling'
+    ];
+    let heroRoleIdx = 0;
+    if (heroRotator && !prefersReducedMotion) {
+      setInterval(() => {
+        if (document.hidden) return;
+        heroRotator.classList.add('is-switching');
+        setTimeout(() => {
+          heroRoleIdx = (heroRoleIdx + 1) % heroFocusRoles.length;
+          heroRotator.textContent = heroFocusRoles[heroRoleIdx];
+          heroRotator.classList.remove('is-switching');
+        }, 240);
+      }, 2800);
+    }
+
+    /* --- Subtle 3D Tilt & Cursor Spotlight on Cards (Desktop Pointer Only) --- */
     const portraitCard = document.getElementById('portrait-tilt-card');
-    if (
-      portraitCard &&
-      !prefersReducedMotion &&
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    ) {
+    const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (portraitCard && !prefersReducedMotion && hasFinePointer) {
       const container = portraitCard.closest('.hero-portfolio-image') || portraitCard;
       container.addEventListener('mousemove', (e) => {
         const rect = portraitCard.getBoundingClientRect();
@@ -103,6 +121,32 @@
       container.addEventListener('mouseleave', () => {
         portraitCard.style.transform = '';
       });
+    }
+
+    if (!prefersReducedMotion && hasFinePointer) {
+      let spotlightRaf = false;
+      let lastSpotEvent = null;
+      const spotSelector = '.glass-card, .hero-stat-card, .bento-kpi-card, .bento-mini-card, .report-card, .web-dev-card';
+      document.addEventListener(
+        'mousemove',
+        (e) => {
+          lastSpotEvent = e;
+          if (!spotlightRaf) {
+            spotlightRaf = true;
+            requestAnimationFrame(() => {
+              spotlightRaf = false;
+              const ev = lastSpotEvent;
+              if (!ev || !ev.target || !ev.target.closest) return;
+              const card = ev.target.closest(spotSelector);
+              if (!card) return;
+              const r = card.getBoundingClientRect();
+              card.style.setProperty('--mx', `${Math.round(ev.clientX - r.left)}px`);
+              card.style.setProperty('--my', `${Math.round(ev.clientY - r.top)}px`);
+            });
+          }
+        },
+        { passive: true }
+      );
     }
 
     /* --- Counter Animation Engine --- */
@@ -324,19 +368,43 @@
       }, 240);
     }
 
-    // Synchronous viewport sweep: runs on scroll/resize/hashchange without waiting on rAF
+    // Track remaining unrevealed elements so scroll ticks stop querying DOM once all reveals finish
+    let pendingRevealNodes = Array.from(
+      document.querySelectorAll('.anim-reveal:not(.in-view), .scroll-reveal:not(.active)')
+    );
+
+    // Batched viewport sweep inside rAF: zero synchronous forced reflow on raw scroll events
     function sweepViewport() {
+      if (!pendingRevealNodes.length) return;
       const vh = window.innerHeight || document.documentElement.clientHeight || 900;
-      document
-        .querySelectorAll('.anim-reveal:not(.in-view), .scroll-reveal:not(.active)')
-        .forEach((el) => {
-          if (el.classList.contains('is-filtered-out')) return;
-          const rect = el.getBoundingClientRect();
-          if (rect.height === 0 && el.offsetParent === null) return;
-          if (rect.top <= vh + 100) {
-            activateElement(el);
-          }
-        });
+      const toActivate = [];
+      const stillPending = [];
+
+      for (let i = 0; i < pendingRevealNodes.length; i++) {
+        const el = pendingRevealNodes[i];
+        if (el.classList.contains('in-view') || (el.classList.contains('scroll-reveal') && el.classList.contains('active'))) {
+          continue;
+        }
+        if (el.classList.contains('is-filtered-out')) {
+          stillPending.push(el);
+          continue;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.height === 0 && el.offsetParent === null) {
+          stillPending.push(el);
+          continue;
+        }
+        if (rect.top <= vh + 120) {
+          toActivate.push(el);
+        } else {
+          stillPending.push(el);
+        }
+      }
+
+      pendingRevealNodes = stillPending;
+      for (let i = 0; i < toActivate.length; i++) {
+        activateElement(toActivate[i]);
+      }
     }
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
@@ -351,17 +419,16 @@
         },
         {
           threshold: 0.01,
-          rootMargin: '100px 0px 80px 0px'
+          rootMargin: '120px 0px 100px 0px'
         }
       );
 
-      document
-        .querySelectorAll('.anim-reveal:not(.in-view), .scroll-reveal:not(.active)')
-        .forEach((el) => {
-          observer.observe(el);
-        });
+      pendingRevealNodes.forEach((el) => {
+        observer.observe(el);
+      });
     } else {
-      document.querySelectorAll('.anim-reveal, .scroll-reveal').forEach(activateElement);
+      pendingRevealNodes.forEach(activateElement);
+      pendingRevealNodes = [];
     }
 
     /* --- ScrollSpy Active Navigation Highlighter --- */
@@ -373,29 +440,34 @@
         return section ? { link, section } : null;
       })
       .filter(Boolean);
+    let lastActiveSpyLink = null;
 
     function updateScrollSpy() {
       if (!observedSections.length) return;
       const offset = 140;
       let activeEntry = null;
-      for (const item of observedSections) {
-        const rect = item.section.getBoundingClientRect();
+      // Batch DOM reads first
+      const rects = observedSections.map((item) => item.section.getBoundingClientRect());
+      for (let i = 0; i < observedSections.length; i++) {
+        const rect = rects[i];
         if (rect.top <= offset && rect.bottom > offset * 0.4) {
-          activeEntry = item;
+          activeEntry = observedSections[i];
+          break;
         }
       }
       if (!activeEntry) {
         for (let i = observedSections.length - 1; i >= 0; i--) {
-          if (observedSections[i].section.getBoundingClientRect().top <= offset) {
+          if (rects[i].top <= offset) {
             activeEntry = observedSections[i];
             break;
           }
         }
       }
-      navLinks.forEach((l) => l.classList.remove('active'));
-      if (activeEntry) {
-        activeEntry.link.classList.add('active');
-      }
+      const nextLink = activeEntry ? activeEntry.link : null;
+      if (nextLink === lastActiveSpyLink) return;
+      if (lastActiveSpyLink) lastActiveSpyLink.classList.remove('active');
+      if (nextLink) nextLink.classList.add('active');
+      lastActiveSpyLink = nextLink;
     }
 
     /* --- My Story Vertical Timeline Fill & Chapter Sync --- */
@@ -403,64 +475,86 @@
     const storySpineFill = document.getElementById('story-spine-fill');
     const storyChapters = Array.from(document.querySelectorAll('.story-chapter'));
     const storyPills = Array.from(document.querySelectorAll('.story-nav-pill'));
+    let lastStoryActiveId = '';
+    let lastStoryScale = '';
 
     function updateStoryProgress() {
       if (!storyTimeline || !storyChapters.length) return;
       const vh = window.innerHeight || document.documentElement.clientHeight || 900;
       const tRect = storyTimeline.getBoundingClientRect();
+      const chRects = storyChapters.map((ch) => ch.getBoundingClientRect().top);
 
       if (storySpineFill) {
         const span = Math.max(tRect.height - vh * 0.25, 1);
         const progress = Math.min(Math.max((vh * 0.55 - tRect.top) / span, 0), 1);
-        storySpineFill.style.transform = `scaleY(${progress.toFixed(3)})`;
+        const scaleVal = progress.toFixed(3);
+        if (scaleVal !== lastStoryScale) {
+          lastStoryScale = scaleVal;
+          storySpineFill.style.transform = `scaleY(${scaleVal})`;
+        }
       }
 
       let activeChapter = storyChapters[0];
       const focusLine = vh * 0.48;
-      for (const ch of storyChapters) {
-        if (ch.getBoundingClientRect().top <= focusLine) {
-          activeChapter = ch;
+      for (let i = 0; i < storyChapters.length; i++) {
+        if (chRects[i] <= focusLine) {
+          activeChapter = storyChapters[i];
         }
       }
       const activeId = activeChapter ? activeChapter.id : '';
-      storyChapters.forEach((ch) => ch.classList.toggle('is-active', ch.id === activeId));
-      storyPills.forEach((pill) =>
-        pill.classList.toggle('active', pill.dataset.storyTarget === activeId)
-      );
+      if (activeId !== lastStoryActiveId) {
+        lastStoryActiveId = activeId;
+        storyChapters.forEach((ch) => ch.classList.toggle('is-active', ch.id === activeId));
+        storyPills.forEach((pill) =>
+          pill.classList.toggle('active', pill.dataset.storyTarget === activeId)
+        );
+      }
     }
 
     /* --- Work Experience Vertical Spine Fill & Active Role Focus --- */
     const expTimeline = document.getElementById('exp-timeline');
     const expSpineFill = document.getElementById('exp-spine-fill');
     const expItems = expTimeline ? Array.from(expTimeline.querySelectorAll('.exp-item')) : [];
+    let lastExpActiveId = '';
+    let lastExpScale = '';
 
     function updateExpProgress() {
       if (!expTimeline || !expItems.length) return;
       const vh = window.innerHeight || document.documentElement.clientHeight || 900;
       const eRect = expTimeline.getBoundingClientRect();
+      const itemTops = expItems.map((item) => item.getBoundingClientRect().top);
 
       if (expSpineFill) {
         const span = Math.max(eRect.height - vh * 0.25, 1);
         const progress = Math.min(Math.max((vh * 0.58 - eRect.top) / span, 0), 1);
-        expSpineFill.style.transform = `scaleY(${progress.toFixed(3)})`;
+        const scaleVal = progress.toFixed(3);
+        if (scaleVal !== lastExpScale) {
+          lastExpScale = scaleVal;
+          expSpineFill.style.transform = `scaleY(${scaleVal})`;
+        }
       }
 
       let activeItem = expItems[0];
       const focusLine = vh * 0.5;
-      for (const item of expItems) {
-        if (item.getBoundingClientRect().top <= focusLine) {
-          activeItem = item;
+      for (let i = 0; i < expItems.length; i++) {
+        if (itemTops[i] <= focusLine) {
+          activeItem = expItems[i];
         }
       }
       const activeId = activeItem ? activeItem.id : '';
-      expItems.forEach((item) => item.classList.toggle('is-active', item.id === activeId));
+      if (activeId !== lastExpActiveId) {
+        lastExpActiveId = activeId;
+        expItems.forEach((item) => item.classList.toggle('is-active', item.id === activeId));
+      }
     }
 
-    /* --- Ambient Full-Page Background Photo Overlay (Continuous 4s Cycle + Scroll Parallax) --- */
-    const bgSlides = Array.from(document.querySelectorAll('#bg-photo-overlay .bg-photo-slide'));
+    /* --- Ambient Full-Page Background Photo Overlay (Continuous 4s Cycle + Single-Var Parallax) --- */
+    const bgOverlay = document.getElementById('bg-photo-overlay');
+    const bgSlides = bgOverlay ? Array.from(bgOverlay.querySelectorAll('.bg-photo-slide')) : [];
     const prefersReducedMotionBg =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let currentBgIdx = 0;
+    let lastBgShift = '';
 
     function setBgSlide(idx) {
       if (!bgSlides.length) return;
@@ -473,9 +567,12 @@
     }
 
     function updateBgOverlay(pct) {
-      if (!bgSlides.length || prefersReducedMotionBg) return;
+      if (!bgOverlay || !bgSlides.length || prefersReducedMotionBg) return;
       const shiftPx = -(pct * 0.22).toFixed(1);
-      bgSlides.forEach((slide) => slide.style.setProperty('--bg-shift', `${shiftPx}px`));
+      if (shiftPx !== lastBgShift) {
+        lastBgShift = shiftPx;
+        bgOverlay.style.setProperty('--bg-shift', `${shiftPx}px`);
+      }
     }
 
     if (bgSlides.length > 1 && !prefersReducedMotionBg) {
@@ -485,9 +582,34 @@
       }, 4000);
     }
 
-    /* --- Unified Scroll Handler (sweep runs synchronously, visuals update in rAF) --- */
+    /* --- Unified rAF Scroll Handler (Zero Synchronous Reflow in Touch Scroll) --- */
+    const mobileQuickDock = document.getElementById('mobile-quick-dock');
+    const contactSection = document.getElementById('contact');
+    const lightboxModalEl = document.getElementById('lightbox-modal');
     let visualRafPending = false;
+    let lastHeaderScrolled = null;
+    let lastBackToTopVisible = null;
+    let lastMobileDockVisible = null;
+
+    function updateMobileDock(scrollY) {
+      if (!mobileQuickDock) return;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      const drawerOpen = mobileDrawer && mobileDrawer.classList.contains('open');
+      const modalOpen = lightboxModalEl && lightboxModalEl.classList.contains('active');
+      let nearContact = false;
+      if (contactSection) {
+        nearContact = contactSection.getBoundingClientRect().top <= vh - 90;
+      }
+      const shouldShow = vw <= 768 && scrollY > 360 && !nearContact && !drawerOpen && !modalOpen;
+      if (shouldShow !== lastMobileDockVisible) {
+        lastMobileDockVisible = shouldShow;
+        document.body.classList.toggle('has-mobile-dock', shouldShow);
+      }
+    }
+
     function updateVisualChrome() {
+      visualRafPending = false;
       const scrollY = window.scrollY || window.pageYOffset;
       const docHeight = Math.max(
         document.documentElement.scrollHeight - window.innerHeight,
@@ -495,16 +617,26 @@
       );
       const pct = Math.min(Math.max((scrollY / docHeight) * 100, 0), 100);
 
+      sweepViewport();
+
       if (scrollProgress) {
         scrollProgress.style.width = pct.toFixed(2) + '%';
       }
 
       if (header) {
-        header.classList.toggle('scrolled', scrollY > 24);
+        const isScrolled = scrollY > 24;
+        if (isScrolled !== lastHeaderScrolled) {
+          lastHeaderScrolled = isScrolled;
+          header.classList.toggle('scrolled', isScrolled);
+        }
       }
 
       if (backToTopBtn) {
-        backToTopBtn.classList.toggle('show', scrollY > 420);
+        const showTop = scrollY > 420;
+        if (showTop !== lastBackToTopVisible) {
+          lastBackToTopVisible = showTop;
+          backToTopBtn.classList.toggle('show', showTop);
+        }
       }
 
       if (backToTopRing) {
@@ -512,27 +644,92 @@
         backToTopRing.style.strokeDashoffset = `${dashOffset.toFixed(2)}`;
       }
 
+      updateMobileDock(scrollY);
       updateBgOverlay(pct);
       updateStoryProgress();
       updateExpProgress();
       updateScrollSpy();
-      visualRafPending = false;
     }
 
     function handleScroll() {
-      sweepViewport();
       if (!visualRafPending) {
         visualRafPending = true;
         requestAnimationFrame(updateVisualChrome);
       }
     }
 
+    /* --- Eased In-Page Smooth Scroll Controller (Desktop + Mobile Inertia Friendly) --- */
+    let anchorScrollRaf = null;
+    function smoothScrollToY(targetY, durationMs) {
+      if (anchorScrollRaf) {
+        cancelAnimationFrame(anchorScrollRaf);
+        anchorScrollRaf = null;
+      }
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        0
+      );
+      const clampedTarget = Math.max(0, Math.min(targetY, maxScroll));
+      if (prefersReducedMotion) {
+        window.scrollTo(0, clampedTarget);
+        return;
+      }
+      const startY = window.scrollY || window.pageYOffset;
+      const delta = clampedTarget - startY;
+      if (Math.abs(delta) < 2) return;
+
+      const startTime = performance.now();
+      const duration = Math.min(Math.max(durationMs || 580, 320), 750);
+
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo(0, Math.round(startY + delta * eased));
+        if (t < 1) {
+          anchorScrollRaf = requestAnimationFrame(step);
+        } else {
+          anchorScrollRaf = null;
+        }
+      }
+      anchorScrollRaf = requestAnimationFrame(step);
+    }
+
+    ['wheel', 'touchstart'].forEach((evt) => {
+      window.addEventListener(
+        evt,
+        () => {
+          if (anchorScrollRaf) {
+            cancelAnimationFrame(anchorScrollRaf);
+            anchorScrollRaf = null;
+          }
+        },
+        { passive: true }
+      );
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href.length < 2) return;
+      anchor.addEventListener('click', (e) => {
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+          setMobileMenu(false);
+        }
+        const headerBar = header ? header.querySelector('.header-inner') : null;
+        const headerOffset = (headerBar ? headerBar.offsetHeight : 72) + 12;
+        const targetY =
+          href === '#top'
+            ? 0
+            : target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - headerOffset;
+        smoothScrollToY(targetY, 540);
+      });
+    });
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('hashchange', () => {
-      setTimeout(() => {
-        sweepViewport();
-        updateVisualChrome();
-      }, 60);
+      setTimeout(updateVisualChrome, 60);
     });
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1024) {
@@ -543,15 +740,14 @@
 
     if (backToTopBtn) {
       backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        smoothScrollToY(0, 560);
       });
     }
 
     // Immediate & deferred sweeps (handles initial load & anchor jump links)
-    sweepViewport();
     updateVisualChrome();
-    setTimeout(sweepViewport, 150);
-    setTimeout(sweepViewport, 650);
+    setTimeout(updateVisualChrome, 150);
+    setTimeout(updateVisualChrome, 650);
 
     /* --- Live Website Iframe Loading & Scroll-Guard Controller --- */
     document.querySelectorAll('.live-browser-frame').forEach((frame) => {
@@ -728,8 +924,10 @@ function renderLightboxItem(src, title) {
   const counterEl = document.getElementById('lightbox-counter-el');
 
   if (img) {
+    img.classList.add('is-switching');
     img.src = src;
     img.alt = title || 'Zoomed Chart View';
+    setTimeout(() => img.classList.remove('is-switching'), 160);
   }
   if (titleEl) {
     titleEl.textContent = title || 'Zoomed Chart View';
@@ -755,6 +953,7 @@ function openLightbox(src, title) {
   if (modal) {
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    document.body.classList.remove('has-mobile-dock');
   }
 }
 
@@ -774,6 +973,35 @@ function closeLightbox() {
     document.body.style.overflow = '';
   }
 }
+
+/* Mobile & Tablet Touch-Swipe Navigation Inside Lightbox */
+(() => {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.addEventListener(
+    'touchstart',
+    (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (!modal || !modal.classList.contains('active') || !e.changedTouches.length) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    'touchend',
+    (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (!modal || !modal.classList.contains('active') || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dy) < 60) {
+        navigateLightbox(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+})();
 
 document.addEventListener('keydown', (e) => {
   const modal = document.getElementById('lightbox-modal');

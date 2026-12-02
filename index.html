@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261130b">
+  <link rel="stylesheet" href="style.css?v=20261202a">
   <link rel="icon" type="image/png" href="logo.png">
   <!-- Custom Portfolio Styling -->
   </head>
@@ -33,9 +33,11 @@
   <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
   <!-- Ambient Full-Page Photo Background Overlay -->
   <div class="bg-photo-overlay" id="bg-photo-overlay" aria-hidden="true">
-    <img src="bala-photo-1.jpg" alt="" class="bg-photo-slide is-active" decoding="async" loading="eager">
-    <img src="bala-photo-2.jpg" alt="" class="bg-photo-slide" decoding="async" loading="eager">
-    <img src="bala-photo-3.jpeg" alt="" class="bg-photo-slide" decoding="async" loading="eager">
+    <div class="bg-photo-stage">
+      <img src="bala-photo-1.jpg" alt="" class="bg-photo-slide is-active" decoding="async" loading="eager">
+      <img src="bala-photo-2.jpg" alt="" class="bg-photo-slide" decoding="async" loading="eager">
+      <img src="bala-photo-3.jpeg" alt="" class="bg-photo-slide" decoding="async" loading="eager">
+    </div>
     <div class="bg-photo-scrim"></div>
   </div>
   <!-- Google Tag Manager (noscript) -->
@@ -117,6 +119,10 @@
           </span>
           <h1>SEO Specialist | <span class="hero-gradient-accent">Meta Ads Management</span> | AI Search Optimization Expert</h1>
           <p>With 4+ years of hands-on experience, I help B2B, D2C, and enterprise brands scale organic search traffic through technical &amp; Generative AI SEO (GEO/AEO) and drive qualified leads and revenue through high-ROAS Meta Ads &amp; Google Ads across India, USA, UAE, Australia, and Ireland.</p>
+          <div class="hero-focus-ticker" aria-live="polite">
+            <span class="ticker-prefix">Focus Area:</span>
+            <span class="hero-role-rotator" id="hero-role-rotator">Technical SEO &amp; AI Search (GEO/AEO)</span>
+          </div>
           <div class="hero-btns">
             <a href="Balamurugan_P_Resume.pdf" download rel="nofollow" class="btn btn-primary hero-btn-primary">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
@@ -130,6 +136,11 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.8v8.37h2.8v-4.87c0-.26.05-.52.13-.7a1.11 1.11 0 0 1 .97-.7c.66 0 1 .53 1 1.32v4.95h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               LinkedIn Profile
             </a>
+          </div>
+          <div class="hero-hr-chips" aria-label="Recruiter quick summary">
+            <span class="hero-hr-chip"><span class="chip-dot" aria-hidden="true"></span>Immediate / Notice Ready</span>
+            <span class="hero-hr-chip">Chennai &bull; Remote / Hybrid</span>
+            <span class="hero-hr-chip">IN &bull; US &bull; UAE &bull; AU &bull; IE</span>
           </div>
         </div>
         <!-- Right Column: Animated Portrait Card -->
@@ -3766,8 +3777,24 @@
     <svg class="back-to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
   </button>
 
+  <!-- Mobile Quick-Connect Sticky Dock -->
+  <nav class="mobile-quick-dock" id="mobile-quick-dock" aria-label="Recruiter quick actions">
+    <a href="Balamurugan_P_Resume.pdf" download rel="nofollow" class="mobile-dock-btn mobile-dock-primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+      <span>Resume</span>
+    </a>
+    <a href="https://wa.me/916374191927" target="_blank" rel="nofollow noopener noreferrer" class="mobile-dock-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.12c-.25.7-1.45 1.34-2.01 1.42-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4.01.57.02.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.48.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="mailto:balamuruganp0501@gmail.com" rel="nofollow" class="mobile-dock-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span>Email</span>
+    </a>
+  </nav>
+
   <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261130a"></script>
+  <script src="script.js?v=20261202a"></script>
 </body>
 </html>
