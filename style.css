@@ -4282,59 +4282,62 @@ section[id] {
 }
 
 /* ==========================================
-   COUNTRY FLAG MEDALLIONS & LOCATION PILLS
+   COUNTRY FLAG BADGES & LOCATION PILLS
    ========================================== */
 .flag-icon {
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 21px;
+  height: 14px;
+  border-radius: 3px;
   overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.4);
   vertical-align: middle;
-  transition: transform 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .flag-icon.flag-sm {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 12px;
+  border-radius: 2.5px;
 }
 
 .flag-icon.flag-xs {
-  width: 13px;
-  height: 13px;
+  width: 17px;
+  height: 11px;
+  border-radius: 2.5px;
 }
 
 .flag-icon.flag-md {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 16px;
+  border-radius: 3.5px;
 }
 
 .flag-stack {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+  gap: 5px;
 }
 
-.flag-stack .flag-icon {
-  margin-left: -4px;
-  position: relative;
-}
-
-.flag-stack .flag-icon:first-child {
-  margin-left: 0;
+.flag-stack-compact {
+  gap: 4px;
 }
 
 .hero-flag-group:hover .flag-stack .flag-icon,
 .why-hire-card:hover .flag-stack .flag-icon {
-  transform: translateY(-1px) scale(1.08);
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.5), 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
 .stat-sub-flags {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
 }
 
 .flag-pills-row {
