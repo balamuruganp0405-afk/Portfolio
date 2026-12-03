@@ -4401,7 +4401,10 @@ section[id] {
   }
 
   .achieve-showcase-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .achieve-card:last-child {
+    grid-column: 1 / -1;
   }
   .case-study-hero {
     flex-direction: column;
@@ -4417,11 +4420,13 @@ section[id] {
   }
   .case-study-prodeb-grid,
   .case-study-eswaran-grid,
-  .rankings-inline-grid.cols-2,
   .rankings-inline-grid.cols-3,
   .strategy-pillars-grid,
   .industries-resp-grid {
     grid-template-columns: 1fr;
+  }
+  .rankings-inline-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* Touch/Mobile Scroll Guard for Live Website Iframes */
@@ -4457,10 +4462,51 @@ section[id] {
   .section,
   .case-studies-section,
   .web-dev-section {
-    padding: 3rem 0;
+    padding: 2.5rem 0;
   }
   .container {
     padding: 0 1rem;
+  }
+  .web-dev-list {
+    gap: 2rem;
+  }
+  .why-hire-grid {
+    gap: 0.95rem;
+  }
+  .why-hire-card {
+    padding: 1.35rem;
+  }
+  .iframe-interact-btn {
+    min-height: 36px;
+    padding: 0.42rem 0.8rem;
+    font-size: 0.76rem;
+  }
+  .footer-links a {
+    padding: 0.35rem 0.25rem;
+  }
+  .lightbox-img {
+    max-height: 66vh;
+    max-height: 66dvh;
+  }
+  .lightbox-nav-btn {
+    top: auto;
+    bottom: -3.2rem;
+    transform: none;
+    width: 42px;
+    height: 42px;
+  }
+  .lightbox-nav-btn:hover {
+    transform: scale(1.05);
+  }
+  .lightbox-prev {
+    left: calc(50% - 92px);
+  }
+  .lightbox-next {
+    right: calc(50% - 92px);
+  }
+  .lightbox-footer {
+    margin-top: 0.9rem;
+    padding: 0 3.2rem;
   }
   .nav-btn-desktop {
     display: none;
@@ -4600,7 +4646,9 @@ section[id] {
   }
   .about-pillars-grid,
   .skills-matrix-grid,
-  .why-hire-grid {
+  .why-hire-grid,
+  .achieve-showcase-grid,
+  .rankings-inline-grid.cols-2 {
     grid-template-columns: 1fr;
   }
   .hero-portfolio-section {
@@ -4634,6 +4682,15 @@ section[id] {
   .project-links-grid,
   .project-links-grid--compact {
     grid-template-columns: 1fr;
+  }
+  .tabs-list {
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
+    min-height: 38px;
   }
   .live-browser-bar,
   .live-browser-footer {
@@ -4678,6 +4735,9 @@ section[id] {
   }
   .header-linkedin-btn {
     padding: 0.45rem 0.65rem !important;
+    min-height: 38px;
+    min-width: 38px;
+    justify-content: center;
   }
   .hero-availability-badge {
     font-size: 0.64rem;
@@ -4720,7 +4780,8 @@ section[id] {
     position: absolute;
     top: 0.85rem;
     right: 0.85rem;
-    padding: 0.3rem 0.58rem;
+    min-height: 34px;
+    padding: 0.34rem 0.7rem;
   }
   .hero-stat-card {
     padding: 0.9rem 0.5rem;
@@ -4812,12 +4873,33 @@ section[id] {
     font-size: 0.6rem;
     padding: 0.38rem 0.58rem;
   }
+  .hero-focus-ticker {
+    font-size: 0.72rem;
+    padding: 0.34rem 0.65rem;
+  }
+  .mobile-quick-dock {
+    left: 0.5rem;
+    right: 0.5rem;
+    gap: 0.32rem;
+    padding: 0.34rem;
+  }
+  .mobile-dock-btn {
+    padding: 0.54rem 0.25rem;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .why-hire-card {
+    padding: 1.15rem;
+  }
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .story-nav-pill {
     padding: 0.38rem 0.7rem;
     font-size: 0.74rem;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
   }
   .story-year-xl {
     font-size: 2rem;
