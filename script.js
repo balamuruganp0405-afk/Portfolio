@@ -579,7 +579,7 @@
       setInterval(() => {
         if (document.hidden) return;
         setBgSlide(currentBgIdx + 1);
-      }, 4000);
+      }, 5000);
     }
 
     /* --- Unified rAF Scroll Handler (Zero Synchronous Reflow in Touch Scroll) --- */
