@@ -25,11 +25,57 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203b">
+  <link rel="stylesheet" href="style.css?v=20261203c">
   <link rel="icon" type="image/png" href="logo.png">
   <!-- Custom Portfolio Styling -->
   </head>
 <body id="top">
+  <!-- Reusable Country Flag Vector Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <symbol id="flag-in" viewBox="0 0 24 24">
+        <rect width="24" height="8" fill="#FF9933"/>
+        <rect y="8" width="24" height="8" fill="#FFFFFF"/>
+        <rect y="16" width="24" height="8" fill="#138808"/>
+        <circle cx="12" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width="0.65"/>
+        <circle cx="12" cy="12" r="0.6" fill="#000080"/>
+        <path d="M12 9.4v5.2M9.4 12h5.2M10.16 10.16l3.68 3.68M10.16 13.84l3.68-3.68" stroke="#000080" stroke-width="0.4"/>
+      </symbol>
+      <symbol id="flag-us" viewBox="0 0 24 24">
+        <rect width="24" height="24" fill="#FFFFFF"/>
+        <path d="M0 1.8h24M0 5.4h24M0 9h24M0 12.6h24M0 16.2h24M0 19.8h24M0 23.4h24" stroke="#B22234" stroke-width="1.9"/>
+        <rect width="12" height="12.6" fill="#3C3B6E"/>
+        <circle cx="2.5" cy="2.6" r="0.65" fill="#FFFFFF"/><circle cx="6" cy="2.6" r="0.65" fill="#FFFFFF"/><circle cx="9.5" cy="2.6" r="0.65" fill="#FFFFFF"/>
+        <circle cx="4.25" cy="6.2" r="0.65" fill="#FFFFFF"/><circle cx="7.75" cy="6.2" r="0.65" fill="#FFFFFF"/>
+        <circle cx="2.5" cy="9.8" r="0.65" fill="#FFFFFF"/><circle cx="6" cy="9.8" r="0.65" fill="#FFFFFF"/><circle cx="9.5" cy="9.8" r="0.65" fill="#FFFFFF"/>
+      </symbol>
+      <symbol id="flag-ae" viewBox="0 0 24 24">
+        <rect x="6.5" width="17.5" height="8" fill="#00732F"/>
+        <rect x="6.5" y="8" width="17.5" height="8" fill="#FFFFFF"/>
+        <rect x="6.5" y="16" width="17.5" height="8" fill="#111111"/>
+        <rect width="6.5" height="24" fill="#FF0000"/>
+      </symbol>
+      <symbol id="flag-au" viewBox="0 0 24 24">
+        <rect width="24" height="24" fill="#012169"/>
+        <g transform="scale(0.5)">
+          <rect width="24" height="16" fill="#012169"/>
+          <path d="M0 0l24 16M0 16l24-16" stroke="#FFFFFF" stroke-width="2.6"/>
+          <path d="M0 0l24 16M0 16l24-16" stroke="#C8102E" stroke-width="1.2"/>
+          <path d="M12 0v16M0 8h24" stroke="#FFFFFF" stroke-width="4.4"/>
+          <path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.6"/>
+        </g>
+        <circle cx="6.2" cy="17.5" r="2.1" fill="#FFFFFF"/>
+        <circle cx="18.2" cy="6.2" r="1.1" fill="#FFFFFF"/><circle cx="16.2" cy="11.5" r="1.1" fill="#FFFFFF"/>
+        <circle cx="20.4" cy="11.8" r="1.1" fill="#FFFFFF"/><circle cx="18.2" cy="17.8" r="1.1" fill="#FFFFFF"/>
+        <circle cx="19.4" cy="14.6" r="0.7" fill="#FFFFFF"/>
+      </symbol>
+      <symbol id="flag-ie" viewBox="0 0 24 24">
+        <rect width="8" height="24" fill="#169B62"/>
+        <rect x="8" width="8" height="24" fill="#FFFFFF"/>
+        <rect x="16" width="8" height="24" fill="#FF883E"/>
+      </symbol>
+    </defs>
+  </svg>
   <!-- Scroll Progress Indicator -->
   <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
   <!-- Ambient Full-Page Photo Background Overlay -->
@@ -140,8 +186,17 @@
           </div>
           <div class="hero-hr-chips" aria-label="Recruiter quick summary">
             <span class="hero-hr-chip"><span class="chip-dot" aria-hidden="true"></span>Immediate / Notice Ready</span>
-            <span class="hero-hr-chip">Chennai &bull; Remote / Hybrid</span>
-            <span class="hero-hr-chip">IN &bull; US &bull; UAE &bull; AU &bull; IE</span>
+            <span class="hero-hr-chip"><svg class="flag-icon flag-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India &bull; Remote / Hybrid</span>
+            <span class="hero-hr-chip hero-flag-group" aria-label="Operating across India, USA, UAE, Australia, Ireland">
+              <span class="flag-stack" aria-hidden="true">
+                <svg class="flag-icon flag-sm" viewBox="0 0 24 24" role="img" aria-label="India"><title>India</title><use href="#flag-in"></use></svg>
+                <svg class="flag-icon flag-sm" viewBox="0 0 24 24" role="img" aria-label="USA"><title>USA</title><use href="#flag-us"></use></svg>
+                <svg class="flag-icon flag-sm" viewBox="0 0 24 24" role="img" aria-label="UAE"><title>UAE</title><use href="#flag-ae"></use></svg>
+                <svg class="flag-icon flag-sm" viewBox="0 0 24 24" role="img" aria-label="Australia"><title>Australia</title><use href="#flag-au"></use></svg>
+                <svg class="flag-icon flag-sm" viewBox="0 0 24 24" role="img" aria-label="Ireland"><title>Ireland</title><use href="#flag-ie"></use></svg>
+              </span>
+              <span>5 Global Markets</span>
+            </span>
           </div>
         </div>
         <!-- Right Column: Animated Portrait Card -->
@@ -176,7 +231,16 @@
         <div class="hero-stat-card">
           <div class="stat-number stat-grad-purple">5</div>
           <div class="stat-label">Global Markets</div>
-          <div class="stat-sub">USA, UAE, IN, AU, IE</div>
+          <div class="stat-sub stat-sub-flags">
+            <span class="flag-stack flag-stack-compact" aria-hidden="true">
+              <svg class="flag-icon flag-xs" viewBox="0 0 24 24"><use href="#flag-us"></use></svg>
+              <svg class="flag-icon flag-xs" viewBox="0 0 24 24"><use href="#flag-ae"></use></svg>
+              <svg class="flag-icon flag-xs" viewBox="0 0 24 24"><use href="#flag-in"></use></svg>
+              <svg class="flag-icon flag-xs" viewBox="0 0 24 24"><use href="#flag-au"></use></svg>
+              <svg class="flag-icon flag-xs" viewBox="0 0 24 24"><use href="#flag-ie"></use></svg>
+            </span>
+            <span>USA &bull; UAE &bull; IN &bull; AU &bull; IE</span>
+          </div>
         </div>
         <div class="hero-stat-card">
           <div class="stat-number stat-grad-amber">300+</div>
@@ -225,8 +289,8 @@
               B.E. Mechanical Engineering (2022)
             </span>
             <span class="about-meta-pill">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              Chennai, India • Remote / Hybrid / Relocation
+              <svg class="flag-icon flag-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>
+              Chennai, India &bull; Remote / Hybrid / Relocation
             </span>
             <span class="about-meta-pill">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
@@ -584,7 +648,13 @@
             </div>
             <div class="bento-mini-val" style="color: #38bdf8;">5 Regions</div>
             <div style="font-size: 0.95rem; font-weight: 800; color: #fff;">Cross-Border Delivery</div>
-            <div style="font-size: 0.8rem; color: #94a3b8;">USA, UAE, India, Australia, Ireland</div>
+            <div class="flag-pills-row">
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ae"></use></svg>UAE</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>India</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-au"></use></svg>AU</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ie"></use></svg>IE</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1209,7 +1279,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2c">B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0;">Online Travel Agency | Flight Booking</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>USA → India</span>
+<span class="niche-tag" style="margin-bottom: 0;">Online Travel Agency | Flight Booking</span>
                 </div>
                 <h3>Alanita Travel</h3>
                 <p>Alanita Travel is a major online travel agency focusing on affordable USA to India flight bookings. The campaign objective was to recover indexation values and capture high-intent flights search terms in the highly competitive travel market.</p>
@@ -1319,7 +1390,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-d2c">D2C • E-Commerce</span>
-                  <span class="niche-tag" style="margin-bottom: 0;">Online Flower Delivery | USA</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
+<span class="niche-tag" style="margin-bottom: 0;">Online Flower Delivery</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Divine Flowers USA</h3>
                 <p>Divine Flowers USA is an e-commerce platform shipping traditional Indian flowers to customers across the US for weddings, religious ceremonies, and regional festivals.</p>
@@ -1449,7 +1521,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-hybrid">B2B & B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0;">CPA & Tax Consulting Services | USA</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
+<span class="niche-tag" style="margin-bottom: 0;">CPA & Tax Consulting Services</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Sanjay Tax Pro</h3>
                 <p>Sanjay Tax Pro provides expert Indian tax consulting and CPA services in the USA. We help individuals, NRIs, and businesses with tax preparation, filing, bookkeeping, and IRS compliance.</p>
@@ -1579,7 +1652,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2c">B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0;">Luxury Beachfront Resort & Hospitality</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0;">Luxury Beachfront Resort & Hospitality</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">VGP Beach Resort</h3>
                 <p>VGP Golden Beach Resort offers a luxurious beachfront stay on Chennai’s East Coast Road. The goal was to dominate organic visibility for Chennai tourism, resort stay, and beach wedding queries.</p>
@@ -1679,7 +1753,8 @@
               <div class="case-study-details" style="flex: 1;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2b">B2B • Brewing Systems India</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">Brewery & Microbrewery Equipment Manufacturer</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">Brewery & Microbrewery Equipment Manufacturer</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Prodeb Brewery</h3>
                 <p style="max-width: 620px;">Prodeb Brewery is a premier brewery and microbrewery equipment manufacturer based in Chennai, India. The project focused on improving organic search visibility for high-intent industry-specific keywords across traditional Google Search and emerging Google AI Mode.</p>
@@ -1903,7 +1978,8 @@
               <div class="case-study-details" style="flex: 1;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2b">B2B • Brewing Systems Australia</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">International SEO Case Study | Brewery & Microbrewery Equipment</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-au"></use></svg>Australia</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">International SEO Case Study | Brewery & Microbrewery Equipment</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Prodeb Brewery Australia</h3>
                 <p style="max-width: 620px;">Prodeb Brewery Australia provides brewery and microbrewery equipment solutions for businesses in the Australian market. The SEO project focused on improving visibility for high-intent commercial keywords across Google organic search results and Google AI Mode.</p>
@@ -2138,7 +2214,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-d2c">D2C • Dairy</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #ec4899;">Meta Ads & Social Media Marketing | Chennai</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #ec4899;">Meta Ads & Social Media Marketing</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Annam Native Cow Milk</h3>
                 <p>Managed Facebook and Instagram advertising campaigns for Annam Native Cow Milk, focusing on brand awareness, audience engagement, profile visits, and follower growth in Chennai.</p>
@@ -2266,7 +2343,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2c">B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #10b981;">Event Venue & Hospitality | Chennai</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #10b981;">Event Venue & Hospitality</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Dilli's Celebration Lawn</h3>
                 <p>Managed Facebook and Instagram advertising campaigns for Dilli's Celebration Lawn, a celebration and event venue in Chennai, with a focus on increasing brand awareness, venue enquiries, profile visits, and lead generation.</p>
@@ -2403,7 +2481,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-hybrid">B2C & B2B</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #0ea5e9;">Real Estate Lead Generation | Chennai</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #0ea5e9;">Real Estate Lead Generation</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">SkyHigh Realty Ventures</h3>
                 <p>Managed Meta advertising campaigns for SkyHigh Realty Ventures, a real estate company in Chennai, with a focus on generating property enquiries and qualified leads.</p>
@@ -2540,7 +2619,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2c">B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">Resort & Weekend Getaways | Chennai</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Chennai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #f59e0b;">Resort & Weekend Getaways</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Palm Meadows Holiday Resort</h3>
                 <p>Managed Facebook and Instagram advertising campaigns for Palm Meadows Holiday Resort, focusing on promoting the resort, increasing Instagram visibility, and generating enquiries for weddings, celebrations, and events.</p>
@@ -2677,7 +2757,8 @@
               <div class="case-study-details">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-b2c">B2C</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #059669;">Retail & Consumer Lead Generation | Erode</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Erode, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #059669;">Retail & Consumer Lead Generation</span>
                 </div>
                 <h3>Magnifico</h3>
                 <p>Managed Facebook and Instagram advertising campaigns for Magnifico, focusing on brand awareness, customer engagement, messaging enquiries, and lead generation in Erode.</p>
@@ -2817,7 +2898,8 @@
               <div class="case-study-details" style="flex: 1;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem;">
                   <span class="biz-pill pill-hybrid">B2C & B2B</span>
-                  <span class="niche-tag" style="margin-bottom: 0; color: #3b82f6;">Google Ads & Fleet Lead Generation | Madurai</span>
+                  <span class="country-loc-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>Madurai, India</span>
+<span class="niche-tag" style="margin-bottom: 0; color: #3b82f6;">Google Ads & Fleet Lead Generation</span>
                 </div>
                 <h3 style="margin-bottom: 0.35rem;">Eswaran Travels</h3>
                 <p style="max-width: 580px;">Managed Google Search Ads campaigns for Eswaran Travels, a travel service provider in Madurai, focusing on increasing website traffic and generating enquiries for travel, cab, and rental services.</p>
@@ -3332,7 +3414,7 @@
         <!-- USA Pane -->
         <div id="tab-usa" class="tab-pane active" role="tabpanel">
           <div class="market-summary-banner">
-            <span><strong>United States Market:</strong> Local SEO, Healthcare, Tax Consulting, Travel &amp; D2C E-Commerce campaigns</span>
+            <span class="market-banner-title"><svg class="flag-icon flag-md" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg><span><strong>United States Market:</strong> Local SEO, Healthcare, Tax Consulting, Travel &amp; D2C E-Commerce campaigns</span></span>
             <span class="biz-pill pill-b2c">7 Live Websites</span>
           </div>
           <div class="project-links-grid">
@@ -3391,7 +3473,7 @@
         <!-- India Pane -->
         <div id="tab-india" class="tab-pane" role="tabpanel">
           <div class="market-summary-banner">
-            <span><strong>India Market:</strong> B2B Manufacturing, AI-Built Web Portals, Hospitality, D2C &amp; Google/Meta Ads</span>
+            <span class="market-banner-title"><svg class="flag-icon flag-md" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg><span><strong>India Market:</strong> B2B Manufacturing, AI-Built Web Portals, Hospitality, D2C &amp; Google/Meta Ads</span></span>
             <span class="biz-pill pill-hybrid">11 Live Websites</span>
           </div>
           <div class="project-links-grid">
@@ -3478,7 +3560,7 @@
         <!-- UAE Pane -->
         <div id="tab-uae" class="tab-pane" role="tabpanel">
           <div class="market-summary-banner">
-            <span><strong>UAE &amp; Dubai Market:</strong> Corporate &amp; B2B Digital Presence Optimization</span>
+            <span class="market-banner-title"><svg class="flag-icon flag-md" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ae"></use></svg><span><strong>UAE &amp; Dubai Market:</strong> Corporate &amp; B2B Digital Presence Optimization</span></span>
             <span class="biz-pill pill-b2b">Middle East</span>
           </div>
           <div class="project-links-grid project-links-grid--compact">
@@ -3495,7 +3577,7 @@
         <!-- Australia Pane -->
         <div id="tab-australia" class="tab-pane" role="tabpanel">
           <div class="market-summary-banner">
-            <span><strong>Australia Market:</strong> International B2B SEO &amp; Google AI Mode Featured Citations</span>
+            <span class="market-banner-title"><svg class="flag-icon flag-md" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-au"></use></svg><span><strong>Australia Market:</strong> International B2B SEO &amp; Google AI Mode Featured Citations</span></span>
             <span class="biz-pill pill-b2b">Australia (.com.au)</span>
           </div>
           <div class="project-links-grid project-links-grid--compact">
@@ -3512,7 +3594,7 @@
         <!-- Ireland Pane -->
         <div id="tab-ireland" class="tab-pane" role="tabpanel">
           <div class="market-summary-banner">
-            <span><strong>Ireland &amp; EU Market:</strong> Safety Inspection Services Search Optimization</span>
+            <span class="market-banner-title"><svg class="flag-icon flag-md" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ie"></use></svg><span><strong>Ireland &amp; EU Market:</strong> Safety Inspection Services Search Optimization</span></span>
             <span class="biz-pill pill-b2b">Ireland (.ie)</span>
           </div>
           <div class="project-links-grid project-links-grid--compact">
@@ -3609,6 +3691,13 @@
           </div>
           <h3>International Experience</h3>
           <p>Hands-on execution of campaigns across USA, UAE, India, Australia, and Ireland with localized search strategies.</p>
+          <div class="flag-pills-row">
+            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
+            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ae"></use></svg>UAE</span>
+            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>India</span>
+            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-au"></use></svg>Australia</span>
+            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-ie"></use></svg>Ireland</span>
+          </div>
         </div>
         <!-- Card 3 -->
         <div class="glass-card why-hire-card">
@@ -3752,6 +3841,7 @@
           <div class="contact-cta-row">
             <div class="contact-availability-note">
               <span class="pulsing-dot" aria-hidden="true"></span>
+              <svg class="flag-icon flag-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#flag-in"></use></svg>
               <span>Chennai, India • Remote / Hybrid / Relocation Ready</span>
             </div>
             <div class="contact-cta-btns">
