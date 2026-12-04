@@ -798,6 +798,83 @@
     /* --- Initialize Lightbox Gallery Index --- */
     buildLightboxGallery();
 
+    /* --- Blog Editorial Controls: FAQ Accordion, Checklist Progress, Copy Snippet & TOC Spy --- */
+    document.querySelectorAll('.blog-faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.blog-faq-item');
+        if (!item) return;
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    const checklistBoxes = Array.from(document.querySelectorAll('.blog-check-item input[type="checkbox"]'));
+    const checklistStatusEl = document.getElementById('blog-checklist-status');
+    const checklistFillEl = document.getElementById('blog-checklist-fill');
+    const checklistResetBtn = document.getElementById('blog-checklist-reset');
+
+    function syncBlogChecklist() {
+      if (!checklistBoxes.length) return;
+      const done = checklistBoxes.filter((cb) => {
+        const row = cb.closest('.blog-check-item');
+        if (row) row.classList.toggle('is-checked', cb.checked);
+        return cb.checked;
+      }).length;
+      const total = checklistBoxes.length;
+      if (checklistStatusEl) {
+        checklistStatusEl.textContent = `${done} / ${total} Audit Steps Completed`;
+      }
+      if (checklistFillEl) {
+        checklistFillEl.style.width = `${Math.round((done / total) * 100)}%`;
+      }
+    }
+
+    if (checklistBoxes.length) {
+      checklistBoxes.forEach((cb) => cb.addEventListener('change', syncBlogChecklist));
+      if (checklistResetBtn) {
+        checklistResetBtn.addEventListener('click', () => {
+          checklistBoxes.forEach((cb) => {
+            cb.checked = false;
+          });
+          syncBlogChecklist();
+        });
+      }
+      syncBlogChecklist();
+    }
+
+    const blogTocLinks = Array.from(document.querySelectorAll('.blog-toc-link'));
+    const blogHeadings = blogTocLinks
+      .map((link) => {
+        const id = (link.getAttribute('href') || '').replace(/^#/, '');
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+
+    function updateBlogTocSpy() {
+      if (!blogTocLinks.length || !blogHeadings.length) return;
+      const scrollPos = (window.scrollY || window.pageYOffset) + 140;
+      let activeId = blogHeadings[0].id;
+      for (const h of blogHeadings) {
+        if (h.offsetTop <= scrollPos) activeId = h.id;
+      }
+      blogTocLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+    }
+
+    if (blogTocLinks.length && blogHeadings.length) {
+      window.addEventListener('scroll', updateBlogTocSpy, { passive: true });
+      updateBlogTocSpy();
+    }
+
+    document.querySelectorAll('.blog-mobile-toc a').forEach((link) => {
+      link.addEventListener('click', () => {
+        const details = link.closest('.blog-mobile-toc');
+        if (details) details.removeAttribute('open');
+      });
+    });
+
     window.__portfolioActivateElement = activateElement;
     window.__portfolioSweepViewport = sweepViewport;
   });

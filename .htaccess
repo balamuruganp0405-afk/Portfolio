@@ -1,10 +1,13 @@
 DirectoryIndex index.html
 Options -Indexes
 
-# Redirect legacy job-portfolio.html path to standalone index.html
+# Redirect legacy paths and serve clean extensionless URLs for blog articles
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^job-portfolio\.html$ index.html [R=301,L]
+  RewriteRule ^blog/keyword-cannibalization/?$ /keyword-cannibalization [R=301,L]
+  RewriteRule ^keyword-cannibalization/?$ keyword-cannibalization.html [NC,L]
+  RewriteRule ^blog/?$ blog.html [NC,L]
 </IfModule>
 
 # Enable GZIP Compression
