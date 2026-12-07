@@ -893,6 +893,51 @@
       }
     }
 
+    /* --- Why Companies Hire Me: Role-Focus Filter Controller --- */
+    const hireGrid = document.getElementById('why-hire-grid');
+    const hireFilterBtns = Array.from(document.querySelectorAll('.hire-filter-btn[data-hire-filter]'));
+    const hireFilterStatusEl = document.getElementById('hire-filter-status');
+    const hireCards = hireGrid ? Array.from(hireGrid.querySelectorAll('.why-hire-card')) : [];
+    const hireStatusMap = {
+      all: 'Showing all 8 core strengths across SEO, paid growth, and web engineering',
+      seo: 'SEO & AI Search focus: 300+ Page-1 keywords, technical crawl hygiene, and AI Mode citations',
+      growth: 'Leads & Global Scale focus: 5 international markets, 700+ qualified leads, and 10+ industries',
+      build: 'Web & Execution focus: 6+ live CRM/business portals and 50+ multi-brand project sprints'
+    };
+
+    if (hireGrid && hireFilterBtns.length && hireCards.length) {
+      hireFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.hireFilter || 'all';
+          hireFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          hireGrid.classList.toggle('is-filtered', filter !== 'all');
+
+          let visibleIdx = 0;
+          hireCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.hireCat === filter;
+            card.classList.toggle('is-filtered-out', !match);
+            if (match) {
+              card.style.setProperty('--reveal-delay', '0ms');
+              activateElement(card);
+              card.style.animation = 'none';
+              card.offsetHeight;
+              card.style.animation = `filterPopSlide 0.34s cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(visibleIdx * 35, 160)}ms both`;
+              visibleIdx++;
+            }
+          });
+
+          if (hireFilterStatusEl) {
+            hireFilterStatusEl.textContent = hireStatusMap[filter] || hireStatusMap.all;
+          }
+        });
+      });
+    }
+
     window.__portfolioActivateElement = activateElement;
     window.__portfolioSweepViewport = sweepViewport;
   });

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261207a">
+  <link rel="stylesheet" href="style.css?v=20261207b">
   <link rel="icon" type="image/png" href="logo.png">
   <!-- Custom Portfolio Styling -->
   </head>
@@ -3802,103 +3802,189 @@
       <div class="text-center">
         <span class="badge">Value Addition</span>
         <h2 class="section-title">Why Companies Hire Me</h2>
-        <p class="section-subtitle">Core strengths that translate directly into rankings, leads, and measurable revenue impact.</p>
+        <p class="section-subtitle">Core strengths structured for measurable rankings, lower lead acquisition cost, and faster technical execution.</p>
+
+        <!-- Interactive Recruiter Focus Filters -->
+        <div class="hire-filter-bar" role="group" aria-label="Filter strengths by hiring focus">
+          <button type="button" class="hire-filter-btn active" data-hire-filter="all" aria-pressed="true">
+            All Strengths <span class="hire-filter-cnt">8</span>
+          </button>
+          <button type="button" class="hire-filter-btn" data-hire-filter="seo" aria-pressed="false">
+            SEO &amp; AI Search <span class="hire-filter-cnt">3</span>
+          </button>
+          <button type="button" class="hire-filter-btn" data-hire-filter="growth" aria-pressed="false">
+            Leads &amp; Global Scale <span class="hire-filter-cnt">3</span>
+          </button>
+          <button type="button" class="hire-filter-btn" data-hire-filter="build" aria-pressed="false">
+            Web &amp; Execution <span class="hire-filter-cnt">2</span>
+          </button>
+        </div>
+        <p class="hire-filter-status" id="hire-filter-status" aria-live="polite">Showing all 8 core strengths across SEO, paid growth, and web engineering</p>
       </div>
-      <div class="why-hire-grid">
-        <!-- Card 1 -->
-        <div class="glass-card why-hire-card">
+
+      <div class="why-hire-grid" id="why-hire-grid">
+        <!-- Featured Card 1 -->
+        <article class="glass-card why-hire-card why-hire-card--featured hire-theme-blue" data-hire-cat="seo">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
             </div>
-            <span class="why-hire-badge">300+ Page-1 KWs</span>
+            <span class="why-hire-badge">Organic Search Impact</span>
+          </div>
+          <div class="why-hire-feat-row">
+            <div class="why-hire-kpi-val">300+</div>
+            <div class="why-hire-kpi-sub">Page-1 &amp; #1 Rankings</div>
           </div>
           <h3>Proven SEO Results</h3>
-          <p>Consistently delivering Page 1 and #1 Google rankings across 300+ commercial keywords and high-intent search queries.</p>
-        </div>
-        <!-- Card 2 -->
-        <div class="glass-card why-hire-card">
+          <p>Consistently delivering Page 1 and #1 Google rankings across 300+ commercial keywords, capturing 99.3% organic shares and 1M+ impressions.</p>
+          <div class="why-hire-foot">
+            <div class="hire-proof-chips">
+              <span class="hire-proof-chip">Alanita 99.3% Share</span>
+              <span class="hire-proof-chip">Sanjay 67.9K Clicks</span>
+              <span class="hire-proof-chip">Divine #1 Local</span>
+            </div>
+            <a href="#case-studies" class="hire-card-link" onclick="filterCaseStudies('seo')">SEO Proofs &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Featured Card 2 -->
+        <article class="glass-card why-hire-card why-hire-card--featured hire-theme-purple" data-hire-cat="growth">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
             </div>
-            <span class="why-hire-badge">5 Global Markets</span>
+            <span class="why-hire-badge">Global Geo-Targeting</span>
+          </div>
+          <div class="why-hire-feat-row">
+            <div class="why-hire-kpi-val">5 Markets</div>
+            <div class="why-hire-kpi-sub">Cross-Border Campaigns</div>
           </div>
           <h3>International Experience</h3>
-          <p>Hands-on execution of campaigns across USA, UAE, India, Australia, and Ireland with localized search strategies.</p>
-          <div class="flag-pills-row">
-            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
-            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-ae"></use></svg>UAE</span>
-            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-in"></use></svg>India</span>
-            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-au"></use></svg>Australia</span>
-            <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-ie"></use></svg>Ireland</span>
+          <p>Hands-on execution of SEO and performance campaigns tailored to buyer intent, currency, and local search behavior across five global territories.</p>
+          <div class="why-hire-foot">
+            <div class="flag-pills-row">
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-us"></use></svg>USA</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-ae"></use></svg>UAE</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-in"></use></svg>India</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-au"></use></svg>Australia</span>
+              <span class="flag-mini-pill"><svg class="flag-icon flag-xs" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-ie"></use></svg>Ireland</span>
+            </div>
+            <a href="#projects" class="hire-card-link">Live Markets &rarr;</a>
           </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="glass-card why-hire-card">
+        </article>
+
+        <!-- Compact Card 3 -->
+        <article class="glass-card why-hire-card hire-theme-cyan" data-hire-cat="seo">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
             </div>
             <span class="why-hire-badge">Crawl &amp; CWV</span>
           </div>
           <h3>Technical SEO Expertise</h3>
-          <p>Deep audits of crawl errors, index paths, schema markup, site architecture, speed metrics, and Core Web Vitals.</p>
-        </div>
-        <!-- Card 4 -->
-        <div class="glass-card why-hire-card">
+          <p>Deep audits of crawl errors, index paths, schema markup, internal linking architecture, and Core Web Vitals.</p>
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">Schema</span>
+            <span class="hire-proof-chip">Indexation</span>
+            <span class="hire-proof-chip">CWV Speed</span>
+          </div>
+        </article>
+
+        <!-- Compact Card 4 -->
+        <article class="glass-card why-hire-card hire-theme-amber" data-hire-cat="build">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
             </div>
-            <span class="why-hire-badge">CRM &amp; Portals</span>
+            <span class="why-hire-badge">6+ Live Portals</span>
           </div>
           <h3>Web Development Skills</h3>
-          <p>Fluent building of landing pages, WordPress/Shopify sites, and AI-engineered CRM and B2B portals with HTML, CSS &amp; JS.</p>
-        </div>
-        <!-- Card 5 -->
-        <div class="glass-card why-hire-card">
+          <p>Fluent shipping of conversion landing pages, WordPress/Shopify builds, and AI-engineered CRM and B2B portals.</p>
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">HTML / CSS / JS</span>
+            <span class="hire-proof-chip">WordPress</span>
+            <span class="hire-proof-chip">AI CRMs</span>
+          </div>
+        </article>
+
+        <!-- Compact Card 5 -->
+        <article class="glass-card why-hire-card hire-theme-emerald" data-hire-cat="growth">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
             <span class="why-hire-badge">700+ Leads</span>
           </div>
           <h3>Lead Generation Focus</h3>
-          <p>Aligning SEO, Meta Ads, and Google Ads funnels directly with sales pipelines, WhatsApp enquiries, and low CPL targets.</p>
-        </div>
-        <!-- Card 6 -->
-        <div class="glass-card why-hire-card">
+          <p>Aligning SEO, Meta Ads, and Google Ads funnels directly with sales pipelines, WhatsApp bookings, and low CPL targets.</p>
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">&#8377;34&ndash;&#8377;134 CPL</span>
+            <span class="hire-proof-chip">&#8377;6.92 CPC</span>
+            <span class="hire-proof-chip">WhatsApp CRM</span>
+          </div>
+        </article>
+
+        <!-- Compact Card 6 -->
+        <article class="glass-card why-hire-card hire-theme-purple" data-hire-cat="seo">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M7.5 5.6L10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29c-.39-.39-1.02-.39-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41l-2.33-2.35z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.6L10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29c-.39-.39-1.02-.39-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41l-2.33-2.35z"/></svg>
             </div>
-            <span class="why-hire-badge">AI Mode &amp; Gemini</span>
+            <span class="why-hire-badge">GEO &amp; AEO</span>
           </div>
           <h3>AI Search Optimization</h3>
           <p>Pioneering GEO and AEO playbooks securing featured citations inside Google AI Mode, Gemini, and ChatGPT Search.</p>
-        </div>
-        <!-- Card 7 -->
-        <div class="glass-card why-hire-card">
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">AI Mode</span>
+            <span class="hire-proof-chip">Gemini</span>
+            <span class="hire-proof-chip">ChatGPT</span>
+          </div>
+        </article>
+
+        <!-- Compact Card 7 -->
+        <article class="glass-card why-hire-card hire-theme-blue" data-hire-cat="build">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
             </div>
             <span class="why-hire-badge">50+ Projects</span>
           </div>
           <h3>Strong Project Management</h3>
-          <p>Coordinating multi-brand roadmaps and deliverables cleanly across developers, designers, content teams, and stakeholders.</p>
-        </div>
-        <!-- Card 8 -->
-        <div class="glass-card why-hire-card">
+          <p>Coordinating multi-brand roadmaps cleanly across developers, designers, content teams, and stakeholders.</p>
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">4+ Yrs Exp</span>
+            <span class="hire-proof-chip">Multi-Brand</span>
+            <span class="hire-proof-chip">Agile Sprints</span>
+          </div>
+        </article>
+
+        <!-- Compact Card 8 -->
+        <article class="glass-card why-hire-card hire-theme-rose" data-hire-cat="growth">
           <div class="why-hire-head">
             <div class="why-hire-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
             </div>
             <span class="why-hire-badge">10+ Industries</span>
           </div>
           <h3>Multi-Industry Adaptability</h3>
-          <p>Rapidly decoding buyer intent, unit economics, and competitive landscapes across 10+ B2B, D2C, and consumer niches.</p>
+          <p>Rapidly decoding buyer intent, unit economics, and competitive gaps across B2B, D2C, and consumer niches.</p>
+          <div class="why-hire-tags-foot">
+            <span class="hire-proof-chip">B2B &amp; SaaS</span>
+            <span class="hire-proof-chip">Healthcare</span>
+            <span class="hire-proof-chip">D2C &amp; Travel</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Recruiter Bottom Action Strip -->
+      <div class="hire-bottom-pitch">
+        <div class="hire-bottom-copy">
+          <span class="hire-ready-pill"><span class="pulsing-dot" aria-hidden="true"></span>Immediate / Notice Ready</span>
+          <h4>Ready to scale organic traffic, cut paid CPL, and ship faster?</h4>
+        </div>
+        <div class="hire-bottom-actions">
+          <a href="#contact" class="btn btn-primary btn-sm">Let's Connect &rarr;</a>
+          <a href="Balamurugan_P_Resume.pdf" download rel="nofollow" class="btn btn-secondary btn-sm">Download Resume</a>
         </div>
       </div>
     </div>
@@ -4045,6 +4131,6 @@
 
   <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261207a"></script>
+  <script src="script.js?v=20261207b"></script>
 </body>
 </html>

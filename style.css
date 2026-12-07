@@ -4091,24 +4091,125 @@ section[id] {
   background: rgba(59, 130, 246, 0.08);
 }
 
+.hire-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.hire-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hire-filter-btn:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.4);
+  transform: translateY(-1px);
+}
+
+.hire-filter-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+}
+
+.hire-filter-cnt {
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.hire-filter-btn.active .hire-filter-cnt {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.hire-filter-status {
+  margin-top: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .why-hire-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.85rem;
+}
+
+.why-hire-grid.is-filtered {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
 }
 
 .why-hire-card {
-  padding: 1.75rem;
+  grid-column: span 4;
+  position: relative;
+  overflow: hidden;
+  padding: 1.55rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
   min-width: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
 }
+
+.why-hire-card--featured {
+  grid-column: span 6;
+  padding: 1.8rem 1.85rem;
+  background: linear-gradient(155deg, rgba(17, 24, 39, 0.9) 0%, rgba(10, 16, 32, 0.97) 100%);
+}
+
+.why-hire-grid.is-filtered .why-hire-card,
+.why-hire-grid.is-filtered .why-hire-card--featured {
+  grid-column: span 1;
+}
+
+.why-hire-card.is-filtered-out {
+  display: none;
+}
+
+.why-hire-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.why-hire-card:hover::before {
+  opacity: 1;
+}
+
+.hire-theme-blue::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.hire-theme-purple::before { background: linear-gradient(90deg, #8b5cf6, #c084fc); }
+.hire-theme-cyan::before { background: linear-gradient(90deg, #06b6d4, #67e8f9); }
+.hire-theme-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.hire-theme-emerald::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.hire-theme-rose::before { background: linear-gradient(90deg, #f43f5e, #fb7185); }
 
 .why-hire-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
 }
@@ -4116,52 +4217,190 @@ section[id] {
 .why-hire-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.24rem 0.62rem;
+  padding: 0.24rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #7dd3fc;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.28);
   white-space: nowrap;
 }
 
+.hire-theme-purple .why-hire-badge { color: #d8b4fe; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.3); }
+.hire-theme-cyan .why-hire-badge { color: #67e8f9; background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.3); }
+.hire-theme-amber .why-hire-badge { color: #fde68a; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.3); }
+.hire-theme-emerald .why-hire-badge { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.3); }
+.hire-theme-rose .why-hire-badge { color: #fda4af; background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.3); }
+
 .why-hire-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(59, 130, 246, 0.32);
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   color: #60a5fa;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
 }
+
+.hire-theme-purple .why-hire-icon { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.35); color: #c084fc; }
+.hire-theme-cyan .why-hire-icon { background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.35); color: #22d3ee; }
+.hire-theme-amber .why-hire-icon { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.35); color: #fbbf24; }
+.hire-theme-emerald .why-hire-icon { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
+.hire-theme-rose .why-hire-icon { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.35); color: #fb7185; }
 
 .why-hire-card:hover .why-hire-icon {
   transform: translateY(-2px) scale(1.06);
-  background: rgba(59, 130, 246, 0.24);
-  border-color: rgba(96, 165, 250, 0.55);
 }
 
 .why-hire-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   fill: currentColor;
 }
 
+.why-hire-feat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.why-hire-kpi-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #60a5fa;
+  white-space: nowrap;
+}
+
+.hire-theme-purple .why-hire-kpi-val { color: #c084fc; }
+
+.why-hire-kpi-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .why-hire-card h3 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #ffffff;
 }
 
 .why-hire-card p {
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
-  line-height: 1.62;
+  line-height: 1.6;
+}
+
+.why-hire-foot {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.why-hire-foot .flag-pills-row {
+  margin-top: 0;
+}
+
+.why-hire-tags-foot {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.hire-proof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.hire-proof-chip {
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hire-card-link {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #60a5fa;
+  white-space: nowrap;
+}
+
+.hire-theme-purple .hire-card-link { color: #c084fc; }
+
+.hire-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Recruiter Bottom CTA Strip */
+.hire-bottom-pitch {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.65rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(17, 24, 39, 0.96));
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hire-bottom-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hire-ready-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.hire-bottom-copy h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hire-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
 /* ==========================================
@@ -4763,7 +5002,11 @@ section[id] {
     grid-template-columns: repeat(4, 1fr);
   }
   .why-hire-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .why-hire-card,
+  .why-hire-card--featured {
+    grid-column: span 1;
   }
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
@@ -4943,8 +5186,12 @@ section[id] {
   .why-hire-grid {
     gap: 0.95rem;
   }
-  .why-hire-card {
+  .why-hire-card,
+  .why-hire-card--featured {
     padding: 1.35rem;
+  }
+  .hire-bottom-pitch {
+    padding: 1.15rem 1.2rem;
   }
   .iframe-interact-btn {
     min-height: 36px;
@@ -5110,16 +5357,31 @@ section[id] {
 @media (max-width: 640px) {
   .about-pillars-grid,
   .skills-matrix-grid,
-  .why-hire-grid,
   .hero-stats-ribbon {
     grid-template-columns: repeat(2, 1fr);
   }
   .about-pipeline,
   .skills-matrix-grid,
   .why-hire-grid,
+  .why-hire-grid.is-filtered,
   .achieve-showcase-grid,
   .rankings-inline-grid.cols-2 {
     grid-template-columns: 1fr;
+  }
+  .hire-filter-bar {
+    width: 100%;
+  }
+  .hire-filter-btn {
+    flex: 1 1 calc(50% - 0.45rem);
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .hire-bottom-actions {
+    width: 100%;
+  }
+  .hire-bottom-actions .btn {
+    flex: 1 1 100%;
   }
   .about-action-row {
     width: 100%;
@@ -5386,8 +5648,26 @@ section[id] {
     font-size: 0.72rem;
     gap: 4px;
   }
-  .why-hire-card {
-    padding: 1.15rem;
+  .why-hire-card,
+  .why-hire-card--featured {
+    padding: 1.15rem 1rem;
+  }
+  .why-hire-feat-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .hire-filter-bar {
+    gap: 0.45rem;
+  }
+  .hire-filter-btn {
+    padding: 0.45rem 0.48rem;
+    font-size: 0.7rem;
+    gap: 0.3rem;
+    white-space: nowrap;
+  }
+  .hire-filter-cnt {
+    font-size: 0.64rem;
+    padding: 0.1rem 0.35rem;
   }
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
