@@ -798,6 +798,101 @@
     /* --- Initialize Lightbox Gallery Index --- */
     buildLightboxGallery();
 
+    /* --- Interactive About Capability Explorer & Full-Funnel Sync --- */
+    const aboutTabs = Array.from(document.querySelectorAll('.about-pillar-card[data-pillar-key]'));
+    const aboutPipelineSteps = Array.from(document.querySelectorAll('.about-pipeline-step[data-sync-pillar]'));
+    const aboutSpotlight = document.getElementById('about-spotlight');
+    const aboutActiveIndexEl = document.getElementById('about-active-index');
+    const spotTitleEl = document.getElementById('about-spot-title');
+    const spotKpiEl = document.getElementById('about-spot-kpi');
+    const spotKpiLabelEl = document.getElementById('about-spot-kpi-label');
+    const spotDescEl = document.getElementById('about-spot-desc');
+    const spotMeterFillEl = document.getElementById('about-spot-meter-fill');
+    const spotTagsEl = document.getElementById('about-spot-tags');
+    const spotCtaEl = document.getElementById('about-spot-cta');
+
+    function activateAboutPillar(key) {
+      const targetTab = aboutTabs.find((btn) => btn.dataset.pillarKey === key) || aboutTabs[0];
+      if (!targetTab) return;
+
+      aboutTabs.forEach((btn) => {
+        const active = btn === targetTab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const pipeSyncKey = key === 'geo' ? 'seo' : key;
+      aboutPipelineSteps.forEach((step) => {
+        step.classList.toggle('is-active', step.dataset.syncPillar === pipeSyncKey);
+      });
+
+      if (aboutActiveIndexEl && targetTab.dataset.pillarNum) {
+        aboutActiveIndexEl.textContent = targetTab.dataset.pillarNum;
+      }
+
+      if (aboutSpotlight) {
+        const theme = targetTab.dataset.theme || 'blue';
+        aboutSpotlight.classList.remove('is-theme-blue', 'is-theme-purple', 'is-theme-emerald', 'is-theme-amber', 'is-switching');
+        aboutSpotlight.offsetWidth;
+        aboutSpotlight.classList.add(`is-theme-${theme}`, 'is-switching');
+      }
+
+      if (spotTitleEl) spotTitleEl.textContent = targetTab.dataset.title || '';
+      if (spotKpiEl) spotKpiEl.textContent = targetTab.dataset.kpi || '';
+      if (spotKpiLabelEl) spotKpiLabelEl.textContent = targetTab.dataset.kpiLabel || '';
+      if (spotDescEl) spotDescEl.textContent = targetTab.dataset.desc || '';
+      if (spotMeterFillEl) spotMeterFillEl.style.width = targetTab.dataset.meter || '92%';
+
+      if (spotTagsEl) {
+        const tags = (targetTab.dataset.tags || '').split('|').filter(Boolean);
+        spotTagsEl.innerHTML = '';
+        tags.forEach((txt) => {
+          const span = document.createElement('span');
+          span.className = 'about-spot-tag';
+          span.textContent = txt.trim();
+          spotTagsEl.appendChild(span);
+        });
+      }
+
+      if (spotCtaEl) {
+        spotCtaEl.textContent = targetTab.dataset.ctaText || 'Explore More →';
+        spotCtaEl.setAttribute('href', targetTab.dataset.ctaHref || '#case-studies');
+        spotCtaEl.dataset.filter = targetTab.dataset.filter || '';
+      }
+    }
+
+    if (aboutTabs.length && aboutSpotlight) {
+      aboutTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateAboutPillar(tab.dataset.pillarKey));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = aboutTabs[(idx + 1) % aboutTabs.length];
+            activateAboutPillar(next.dataset.pillarKey);
+            next.focus();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = aboutTabs[(idx - 1 + aboutTabs.length) % aboutTabs.length];
+            activateAboutPillar(prev.dataset.pillarKey);
+            prev.focus();
+          }
+        });
+      });
+
+      aboutPipelineSteps.forEach((step) => {
+        step.addEventListener('click', () => activateAboutPillar(step.dataset.syncPillar));
+      });
+
+      if (spotCtaEl) {
+        spotCtaEl.addEventListener('click', () => {
+          const cat = spotCtaEl.dataset.filter;
+          if (cat && typeof filterCaseStudies === 'function') {
+            filterCaseStudies(cat);
+          }
+        });
+      }
+    }
+
     window.__portfolioActivateElement = activateElement;
     window.__portfolioSweepViewport = sweepViewport;
   });
