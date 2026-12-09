@@ -16,6 +16,19 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="canonical" href="https://balamurugan.website/">
+  <meta property="og:url" content="https://balamurugan.website/">
+  <script>
+  (function(){
+    var h = window.location.hostname, p = window.location.protocol, path = window.location.pathname;
+    if (h === 'www.balamurugan.website' || (h === 'balamurugan.website' && p !== 'https:')) {
+      var cleanPath = path === '/index.html' ? '/' : path;
+      window.location.replace('https://balamurugan.website' + cleanPath + window.location.search + window.location.hash);
+    } else if (h === 'balamurugan.website' && path === '/index.html' && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+    }
+  })();
+  </script>
   <!-- Cache Control (Prevent Stale Cache) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">

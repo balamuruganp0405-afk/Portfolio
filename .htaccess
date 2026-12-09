@@ -1,10 +1,26 @@
 DirectoryIndex index.html
 Options -Indexes
 
-# Redirect legacy job-portfolio.html path to standalone index.html
+# Enforce canonical https://balamurugan.website/ (non-www HTTPS) and legacy paths
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^job-portfolio\.html$ index.html [R=301,L]
+
+  # 1. Force any www. host (HTTP or HTTPS) to canonical non-www HTTPS
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^(.*)$ https://balamurugan.website/$1 [R=301,L]
+
+  # 2. Force HTTP -> HTTPS safely (supports direct SSL and reverse proxies / Cloudflare)
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^(.*)$ https://balamurugan.website/$1 [R=301,L]
+
+  # 3. Redirect /index.html and legacy /job-portfolio.html to clean root https://balamurugan.website/
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?balamurugan\.website$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://balamurugan.website/ [R=301,L]
+
+  RewriteRule ^job-portfolio\.html$ https://balamurugan.website/ [R=301,L]
 </IfModule>
 
 # Enable GZIP Compression
